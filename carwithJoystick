@@ -1,0 +1,79 @@
+// Motor driver pins
+int IN1 = 4;
+int IN2 = 5;
+int IN3 = 6;
+int IN4 = 7;
+
+// Joystick pins
+int joyX = A0; 
+int joyY = A1;
+
+void setup() {
+  pinMode(IN1, OUTPUT);
+  pinMode(IN2, OUTPUT);
+  pinMode(IN3, OUTPUT);
+  pinMode(IN4, OUTPUT);
+
+  pinMode(joyX, INPUT);
+  pinMode(joyY, INPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  int xValue = analogRead(joyX); // Left / Right
+  int yValue = analogRead(joyY); // Forward / Backward
+
+  // Debug
+  Serial.print("X:");
+  Serial.print(xValue);
+  Serial.print(" Y:");
+  Serial.println(yValue);
+
+  // Center values are around 512
+  if (yValue > 600) {        // Forward
+    forward();
+  } else if (yValue < 400) { // Backward
+    backward();
+  } else if (xValue > 600) { // Right
+    right();
+  } else if (xValue < 400) { // Left
+    left();
+  } else {                   // Neutral (stop)
+    stopMotors();
+  }
+}
+
+void forward() {
+  digitalWrite(IN1, HIGH);
+  digitalWrite(IN2, LOW);
+  digitalWrite(IN3, HIGH);
+  digitalWrite(IN4, LOW);
+}
+
+void backward() {
+  digitalWrite(IN1, LOW);
+  digitalWrite(IN2, HIGH);
+  digitalWrite(IN3, LOW);
+  digitalWrite(IN4, HIGH);
+}
+
+void right() {
+  digitalWrite(IN1, LOW);
+  digitalWrite(IN2, HIGH);
+  digitalWrite(IN3, HIGH);
+  digitalWrite(IN4, LOW);
+}
+
+void left() {
+  digitalWrite(IN1, HIGH);
+  digitalWrite(IN2, LOW);
+  digitalWrite(IN3, LOW);
+  digitalWrite(IN4, HIGH);
+}
+
+void stopMotors() {
+  digitalWrite(IN1, LOW);
+  digitalWrite(IN2, LOW);
+  digitalWrite(IN3, LOW);
+  digitalWrite(IN4, LOW);
+}
